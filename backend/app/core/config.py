@@ -1,6 +1,7 @@
-﻿from functools import lru_cache
-from typing import List
+from functools import lru_cache
+from typing import Any, List
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -23,6 +24,21 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
     API_V1_PREFIX: str = "/api/v1"
+
+    @field_validator("DEBUG", mode="before")
+    @classmethod
+    def parse_debug(cls, v: Any) -> bool:
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, str):
+            val = v.strip().lower()
+            if val in ("true", "1", "yes", "t", "on"):
+                return True
+            if val in ("false", "0", "no", "f", "off"):
+                return False
+            # Fallback for non-boolean log level strings (e.g., DEBUG=WARN from system env)
+            return False
+        return bool(v)
 
     # --- Server & CORS ---
     HOST: str = "0.0.0.0"
@@ -68,7 +84,7 @@ class Settings(BaseSettings):
     ANTHROPIC_MODEL: str = "claude-3-5-sonnet-20241022"
 
     GOOGLE_GEMINI_API_KEY: str = "PLACEHOLDER_GOOGLE_GEMINI_API_KEY"
-    GOOGLE_GEMINI_MODEL: str = "gemini-1.5-pro"
+    GOOGLE_GEMINI_MODEL: str = "gemini-3.5-flash"
 
     # --- Vector Index & Embeddings ---
     EMBEDDING_API_KEY: str = "PLACEHOLDER_EMBEDDING_API_KEY"
