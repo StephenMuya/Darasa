@@ -12,7 +12,7 @@ import { useState } from 'react';
 function DarasaLogoMark({ size = 'w-3.5 h-3.5' }: { size?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={`${size} shrink-0`} fill="none">
-      <circle cx="45" cy="55" r="18.5" stroke="currentColor" strokeWidth="9" className="text-slate-900" />
+      <circle cx="45" cy="55" r="18.5" stroke="currentColor" strokeWidth="9" className="text-white" />
       <rect x="64" y="22" width="9" height="56" rx="4.5" fill="#EE9B2E" />
     </svg>
   );
@@ -81,46 +81,51 @@ export default function HeroChatPanel() {
     >
       <div className="w-full max-w-full sm:max-w-xl lg:max-w-2xl xl:max-w-[820px] 2xl:max-w-[880px] app-window-floating">
 
-        {/* App Window Frame with glassmorphism */}
-        <div className="w-full rounded-xl sm:rounded-2xl glass-chat-window overflow-hidden">
-
-          {/* Clean Window Navigation Bar (Tags removed) */}
-          <div className="px-4 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between border-b border-white/40 bg-white/15 backdrop-blur-md select-none">
+        {/* App Window Frame with dark/black obsidian theme matching features section */}
+        <div
+          className="w-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/10"
+          style={{
+            background: 'linear-gradient(180deg, #18231D 0%, #111814 60%, #0A0F0D 100%)',
+            boxShadow:
+              '0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 35px rgba(31, 122, 77, 0.22), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          {/* Clean Window Navigation Bar */}
+          <div className="px-4 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between border-b border-white/10 bg-white/5 backdrop-blur-md select-none">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80 border border-red-400/30 inline-block" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80 border border-amber-400/30 inline-block" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80 border border-emerald-400/30 inline-block" />
             </div>
-            <div className="text-xs font-semibold text-slate-700 tracking-wide flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-300 tracking-wide flex items-center gap-1.5">
               <DarasaLogoMark size="w-3.5 h-3.5" />
               <span>Darasa Interactive Workspace</span>
             </div>
-            <div className="flex items-center gap-1 text-slate-400 text-xs select-none">
+            <div className="flex items-center gap-1 text-slate-500 text-xs select-none">
               <span>···</span>
             </div>
           </div>
 
           {/* Body: Sidebar + Chat Canvas */}
           <div className="flex flex-row min-h-[400px] sm:min-h-[440px] lg:min-h-[460px] xl:min-h-[490px]">
-
-            {/* Adjusted Left Sidebar with clear glass backing */}
-            <aside className="w-52 sm:w-56 lg:w-60 shrink-0 hidden md:flex flex-col justify-between border-r border-white/40 p-3.5 sm:p-4 text-left bg-white/15 backdrop-blur-md">
+            {/* Adjusted Left Sidebar with sleek dark backing */}
+            <aside className="w-52 sm:w-56 lg:w-60 shrink-0 hidden md:flex flex-col justify-between border-r border-white/10 p-3.5 sm:p-4 text-left bg-black/35 backdrop-blur-md">
               <div className="space-y-3 flex flex-col flex-1 min-h-0">
                 {/* Word Logo with uppercase first letter */}
                 <div className="flex items-center gap-2 px-1 pt-0.5">
                   <DarasaLogoMark size="w-5 h-5" />
-                  <span className="font-extrabold text-base text-slate-900 font-['Outfit']">Darasa</span>
+                  <span className="font-extrabold text-base text-white font-['Outfit']">Darasa</span>
                 </div>
 
                 {/* Search Feature */}
-                <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/25 backdrop-blur-sm border border-white/50 text-slate-600 text-xs shadow-2xs">
+                <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 text-slate-300 text-xs shadow-2xs">
                   <div className="flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                     <span>Search</span>
                   </div>
-                  <kbd className="text-[10px] font-mono px-1 py-0.5 rounded bg-white/40 text-slate-600 border border-white/60">⌘K</kbd>
+                  <kbd className="text-[10px] font-mono px-1 py-0.5 rounded bg-white/10 text-slate-400 border border-white/10">⌘K</kbd>
                 </div>
 
                 {/* Start a New Conversation feature below search */}
@@ -131,24 +136,38 @@ export default function HeroChatPanel() {
                     setActiveMode(null);
                   }}
                   aria-label="Start a new conversation"
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/30 hover:bg-white/50 backdrop-blur-sm border border-white/60 text-slate-800 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all group"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/15 text-white text-xs font-semibold shadow-2xs hover:shadow-xs transition-all group cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-lg flex items-center justify-center text-white shadow-2xs" style={{ backgroundColor: 'var(--soma-accent)' }}>
+                    <span className="w-5 h-5 rounded-lg flex items-center justify-center text-white shadow-2xs bg-emerald-600">
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                       </svg>
                     </span>
-                    <span className="text-slate-800 group-hover:text-[#18633E]">New conversation</span>
+                    <span className="text-slate-200 group-hover:text-emerald-400">New conversation</span>
                   </div>
-                  <kbd className="text-[10px] font-mono px-1 py-0.5 rounded bg-white/40 text-slate-500 border border-white/60">⌘N</kbd>
+                  <kbd className="text-[10px] font-mono px-1 py-0.5 rounded bg-white/10 text-slate-400 border border-white/10">⌘N</kbd>
                 </button>
 
                 {/* Nav items */}
                 <nav className="space-y-1 text-xs font-medium pt-0.5">
                   {SIDEBAR_NAV.map(({ href, label, active, icon }) => (
-                    <a key={href} href={href} className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors ${active ? 'bg-white/45 text-slate-900 border border-white/70 shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-white/20'}`}>
-                      <svg className="w-4 h-4" style={active ? { color: 'var(--soma-accent)' } : {}} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <a
+                      key={href}
+                      href={href}
+                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors ${
+                        active
+                          ? 'bg-white/15 text-white border border-white/20 shadow-2xs'
+                          : 'text-slate-400 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        style={active ? { color: '#34D399' } : {}}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={icon} />
                       </svg>
                       <span>{label}</span>
@@ -156,10 +175,12 @@ export default function HeroChatPanel() {
                   ))}
                 </nav>
 
-                {/* Increased Recent Lessons occupying remaining space */}
+                {/* Recent Lessons */}
                 <div className="pt-1.5 flex-1 flex flex-col min-h-0">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block px-1 mb-1.5">Recent Lessons</span>
-                  <div className="flex-1 space-y-1 text-xs text-slate-600 overflow-y-auto pr-1">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block px-1 mb-1.5">
+                    Recent Lessons
+                  </span>
+                  <div className="flex-1 space-y-1 text-xs text-slate-300 overflow-y-auto pr-1 no-scrollbar">
                     {[
                       'Plant transpiration lab...',
                       'Soil conservation project...',
@@ -175,9 +196,9 @@ export default function HeroChatPanel() {
                         key={item}
                         type="button"
                         onClick={() => setInputValue(item.replace('...', ''))}
-                        className="w-full text-left truncate px-2 py-1.5 rounded-lg hover:bg-white/40 hover:text-slate-900 transition-colors flex items-center gap-1.5"
+                        className="w-full text-left truncate px-2 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A4D]/50 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/60 shrink-0" />
                         <span className="truncate">{item}</span>
                       </button>
                     ))}
@@ -186,62 +207,68 @@ export default function HeroChatPanel() {
               </div>
 
               {/* Status bar */}
-              <div className="pt-3 mt-auto border-t border-white/40 flex items-center gap-2 px-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-                <span className="text-xs text-slate-700 font-medium">Darasa Online</span>
+              <div className="pt-3 mt-auto border-t border-white/10 flex items-center gap-2 px-1">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-xs text-slate-300 font-medium">Darasa Online</span>
               </div>
             </aside>
 
-            {/* Main Chat Canvas – completely clear, showing background through glass */}
+            {/* Main Chat Canvas – sleek dark theme */}
             <div className="flex-1 p-3 sm:p-4 lg:p-5 flex flex-col justify-between text-left bg-transparent">
-
-              {/* Greeting + Orb with gentle fading effect */}
+              {/* Greeting + Orb */}
               <div className="py-2 sm:py-2.5 lg:py-3.5 flex flex-col items-center justify-center text-center space-y-1.5 sm:space-y-2">
                 <div className="relative flex items-center justify-center mb-0.5">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full luminous-3d-orb" />
-                  <div className="absolute inset-0 rounded-full blur-md opacity-40 pointer-events-none animate-fade-in-out" style={{ background: 'radial-gradient(circle, #93C5FD 0%, #A7F3D0 100%)' }} />
+                  <div className="absolute inset-0 rounded-full blur-md opacity-40 pointer-events-none animate-fade-in-out" style={{ background: 'radial-gradient(circle, #34D399 0%, #10B981 100%)' }} />
                 </div>
                 <div className="space-y-0.5">
-                  <h2 className="text-xl sm:text-2xl lg:text-[1.85rem] font-bold text-slate-900 tracking-tight font-['Outfit']">Good Morning, Judha</h2>
-                  <p className="text-lg sm:text-xl lg:text-[1.55rem] font-bold tracking-tight text-slate-800 font-['Outfit']">
+                  <h2 className="text-xl sm:text-2xl lg:text-[1.85rem] font-bold text-white tracking-tight font-['Outfit']">Good Morning, Judha</h2>
+                  <p className="text-lg sm:text-xl lg:text-[1.55rem] font-bold tracking-tight text-slate-200 font-['Outfit']">
                     How Can I{' '}
-                    <span style={{ color: 'var(--soma-accent)' }} className="underline decoration-emerald-500/30 underline-offset-4">
+                    <span style={{ color: '#34D399' }} className="underline decoration-emerald-500/40 underline-offset-4">
                       Assist You Today?
                     </span>
                   </p>
                 </div>
               </div>
 
-              {/* Prompt Card with clear glassmorphism */}
-              <div className="w-full rounded-xl sm:rounded-2xl glass-prompt-card p-4 sm:p-4.5 lg:p-5 space-y-3 sm:space-y-3.5 transition-all focus-within:border-emerald-600/70 focus-within:ring-2 focus-within:ring-emerald-500/15">
+              {/* Prompt Card with dark glassmorphism */}
+              <div
+                className="w-full rounded-xl sm:rounded-2xl p-4 sm:p-4.5 lg:p-5 space-y-3 sm:space-y-3.5 transition-all border border-white/15 focus-within:border-emerald-400/80 focus-within:ring-2 focus-within:ring-emerald-500/25"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%)',
+                  backdropFilter: 'blur(16px)',
+                  boxShadow: '0 12px 32px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1)',
+                }}
+              >
                 <div className="flex items-start gap-3">
-                  <span className="text-base sm:text-lg shrink-0 mt-0.5 font-bold animate-fade-in-out" style={{ color: 'var(--soma-accent)' }} aria-hidden="true">✦</span>
+                  <span className="text-base sm:text-lg shrink-0 mt-0.5 font-bold animate-fade-in-out text-emerald-400" aria-hidden="true">✦</span>
                   <input
                     type="text"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder="Initiate a query or send a command to the AI..."
                     aria-label="Ask Darasa a CBC curriculum question"
-                    className="w-full bg-transparent text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none"
+                    className="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-400 focus:outline-none"
                   />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/40">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/10">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <button type="button" aria-label="Attach file" className="p-1.5 sm:p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white/40 transition-colors">
+                    <button type="button" aria-label="Attach file" className="p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                       </svg>
                     </button>
-                    {/* Action pills with reduced text size and clear glass backing */}
+                    {/* Action pills in dark theme */}
                     {ACTION_PILLS.map(({ mode, label, iconColor, prompt, iconPath, hidden }) => (
                       <button
                         key={mode}
                         type="button"
                         onClick={() => handlePillClick(mode, prompt)}
-                        className={`${hidden ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-medium border transition-all ${
+                        className={`${hidden ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-medium border transition-all cursor-pointer ${
                           activeMode === mode
-                            ? 'bg-emerald-600/20 text-emerald-950 border-emerald-500/40 shadow-2xs backdrop-blur-xs'
-                            : 'bg-white/25 hover:bg-white/45 text-[#0d4a25] border-white/50 shadow-2xs backdrop-blur-xs'
+                            ? 'bg-emerald-600/35 text-emerald-300 border-emerald-400/50 shadow-2xs backdrop-blur-xs'
+                            : 'bg-white/10 hover:bg-white/15 text-slate-200 border-white/15 shadow-2xs backdrop-blur-xs'
                         }`}
                       >
                         <svg className={`w-3 h-3 ${iconColor}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -251,7 +278,11 @@ export default function HeroChatPanel() {
                       </button>
                     ))}
                   </div>
-                  <button type="button" aria-label="Send prompt" className="glass-btn-accent w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 text-white transition-transform hover:scale-105 active:scale-95" style={{ backgroundColor: 'var(--soma-accent)' }}>
+                  <button
+                    type="button"
+                    aria-label="Send prompt"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 text-white transition-transform hover:scale-105 active:scale-95 bg-emerald-600 hover:bg-emerald-500 shadow-md cursor-pointer"
+                  >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
