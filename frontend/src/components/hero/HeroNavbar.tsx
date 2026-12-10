@@ -91,11 +91,11 @@ export default function HeroNavbar({ isOpen, onToggle, onOpenAuth }: HeroNavbarP
           <button
             type="button"
             onClick={handleOpenSignup}
-            className="glass-btn-accent inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#0d4a25] hover:-translate-y-0.5 active:translate-y-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F7A4D] cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-emerald-300/30 bg-[#10251B] text-xs sm:text-sm font-bold text-emerald-50 shadow-md shadow-emerald-950/20 hover:bg-[#183A29] hover:-translate-y-0.5 active:translate-y-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer"
             
           >
             <span>Start Free</span>
-            <svg className="w-3.5 h-3.5 text-[#0d4a25]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg className="w-3.5 h-3.5 text-emerald-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </button>
@@ -149,7 +149,7 @@ export default function HeroNavbar({ isOpen, onToggle, onOpenAuth }: HeroNavbarP
                 onToggle();
                 handleOpenSignup();
               }}
-              className="glass-btn-accent w-full py-2.5 rounded-full text-sm font-bold text-[#0d4a25]"
+              className="w-full py-2.5 rounded-full border border-emerald-300/30 bg-[#10251B] text-sm font-bold text-emerald-50 shadow-md shadow-emerald-950/20 hover:bg-[#183A29] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               
             >
               Start Free

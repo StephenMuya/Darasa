@@ -68,6 +68,15 @@ describe('HeroNavbar – auth CTAs', () => {
     renderNavbar();
     expect(screen.getAllByText(/start free/i).length).toBeGreaterThan(0);
   });
+
+  it('uses a dark background for desktop and mobile "Start Free" buttons', () => {
+    renderNavbar(true);
+    const buttons = screen.getAllByRole('button', { name: /start free/i });
+    expect(buttons).toHaveLength(2);
+    buttons.forEach((button) => {
+      expect(button.className).toContain('bg-[#10251B]');
+    });
+  });
 });
 
 // ── Mobile drawer toggle ──────────────────────────────────────────────────────

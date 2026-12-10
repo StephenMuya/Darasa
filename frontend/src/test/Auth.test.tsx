@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Auth.test.tsx
  *
  * Tests: Unified authentication experience:
@@ -76,12 +76,11 @@ describe('Auth – Form structure & field precedence', () => {
 });
 
 describe('Auth – 3D Futuristic Neural Visual', () => {
-  it('renders the 3D neural telemetry and futuristic curriculum badges', () => {
+  it('renders the majestic water visual and CBC pedagogical intelligence title', () => {
     render(<Auth onBack={vi.fn()} />);
-    expect(screen.getByText(/soma neural engine/i)).toBeInTheDocument();
     expect(screen.getByText(/cbc pedagogical intelligence/i)).toBeInTheDocument();
-    expect(screen.getByText(/official kicd cbc rubrics/i)).toBeInTheDocument();
-    expect(screen.getByText(/grades 1/i)).toBeInTheDocument();
+    expect(screen.getByText(/instant kicd strand alignment/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/cbc pedagogical intelligence luminous water ring/i)).toBeInTheDocument();
   });
 });
 

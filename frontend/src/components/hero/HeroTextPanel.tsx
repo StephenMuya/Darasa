@@ -50,12 +50,12 @@ export default function HeroTextPanel({ onOpenAuth }: HeroTextPanelProps = {}) {
             type="button"
             onClick={handleStartChatting}
             aria-label="Start chatting with Darasa"
-            className="group glass-btn-accent inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-bold text-[#0d4a25] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F7A4D] focus-visible:ring-offset-2 cursor-pointer"
+            className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-emerald-300/30 bg-[#10251B] text-sm sm:text-base font-bold text-emerald-50 shadow-md shadow-emerald-950/20 hover:bg-[#183A29] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5FAF7] cursor-pointer"
             
           >
             <span>Start chatting</span>
             <svg
-              className="w-4 h-4 text-[#0d4a25] transition-transform group-hover:translate-x-0.5"
+              className="w-4 h-4 text-emerald-100 transition-transform group-hover:translate-x-0.5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

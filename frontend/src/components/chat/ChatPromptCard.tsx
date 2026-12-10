@@ -20,14 +20,14 @@ export default function ChatPromptCard({
   onSubmit,
 }: ChatPromptCardProps) {
   return (
-    <div className="w-full pt-2 sm:pt-3 max-w-4xl mx-auto">
+    <div className="w-full pt-2 sm:pt-4 max-w-4xl mx-auto">
       <form
         onSubmit={onSubmit}
-        className="w-full rounded-xl sm:rounded-2xl glass-prompt-card p-3 sm:p-3.5 lg:p-4 space-y-2.5 sm:space-y-3 transition-all focus-within:border-emerald-600/70 focus-within:ring-2 focus-within:ring-emerald-500/15"
+        className="w-full rounded-2xl sm:rounded-3xl glass-prompt-card p-4 sm:p-5 lg:p-6 space-y-3 sm:space-y-4 transition-all focus-within:border-emerald-600/70 focus-within:ring-2 focus-within:ring-emerald-500/15"
       >
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3 sm:gap-4">
           <span
-            className="text-base sm:text-lg shrink-0 mt-0.5 font-bold animate-fade-in-out"
+            className="text-lg sm:text-2xl shrink-0 mt-0.5 font-bold animate-fade-in-out"
             style={{ color: 'var(--soma-accent)' }}
             aria-hidden="true"
           >
@@ -39,19 +39,19 @@ export default function ChatPromptCard({
             onChange={(e) => onInputChange(e.target.value)}
             placeholder="Initiate a query or send a command to the AI..."
             aria-label="Darasa AI prompt input"
-            className="w-full bg-transparent text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-base sm:text-lg lg:text-xl text-slate-800 placeholder-slate-400 focus:outline-none py-1"
           />
         </div>
 
         {/* Action pills + Send button */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/40">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/50">
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
             <button
               type="button"
               aria-label="Attach file"
-              className="p-1.5 sm:p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white/40 transition-colors cursor-pointer"
+              className="p-2 sm:p-2.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-white/40 transition-colors cursor-pointer"
             >
-              <Paperclip className="w-4 h-4" />
+              <Paperclip className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
             {/* Action pills */}
@@ -60,13 +60,13 @@ export default function ChatPromptCard({
                 key={mode}
                 type="button"
                 onClick={() => onPillClick(mode, prompt)}
-                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-medium border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                   activeMode === mode
-                    ? 'bg-emerald-600/20 text-emerald-950 border-emerald-500/40 shadow-2xs backdrop-blur-xs'
-                    : 'bg-white/25 hover:bg-white/45 text-[#0d4a25] border-white/50 shadow-2xs backdrop-blur-xs'
+                    ? 'bg-emerald-600/20 text-emerald-950 border-emerald-500/40 shadow-xs backdrop-blur-xs'
+                    : 'bg-white/30 hover:bg-white/50 text-[#0d4a25] border-white/60 shadow-2xs backdrop-blur-xs'
                 }`}
               >
-                <svg className={`w-3 h-3 ${iconColor}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${iconColor}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={iconPath} />
                 </svg>
                 <span>{label}</span>
@@ -78,10 +78,10 @@ export default function ChatPromptCard({
           <button
             type="submit"
             aria-label="Send message to Darasa"
-            className="glass-btn-accent w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 text-white transition-transform hover:scale-105 active:scale-95 cursor-pointer shadow-md"
+            className="glass-btn-accent w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0 text-white transition-transform hover:scale-105 active:scale-95 cursor-pointer shadow-md"
             style={{ backgroundColor: 'var(--soma-accent)' }}
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </button>
@@ -89,7 +89,7 @@ export default function ChatPromptCard({
       </form>
 
       {/* Footer Microcopy */}
-      <div className="flex items-center justify-between text-[10px] text-slate-500 mt-2 px-1">
+      <div className="flex items-center justify-between text-xs text-slate-500 mt-2 px-2">
         <span>✦ Grounded strictly in official KICD Curriculum Designs • No credentials required</span>
         <span className="hidden sm:inline">Press Enter ↵ to send</span>
       </div>

@@ -20,7 +20,6 @@ describe('ChatUI – layout & navigation header', () => {
   it('renders the Darasa brand logo, wordmark and attached information in the header', () => {
     render(<ChatUI onBack={vi.fn()} />);
     expect(screen.getAllByText('Darasa').length).toBeGreaterThan(0);
-    expect(screen.getByText(/cbc workspace/i)).toBeInTheDocument();
     expect(screen.getByText(/kenya cbc educational intelligence/i)).toBeInTheDocument();
   });
 
@@ -51,9 +50,18 @@ describe('ChatUI – default centered state', () => {
     expect(input).toBeInTheDocument();
   });
 
+  it('renders the left sidebar with search, navigation, and settings/profile access buttons', () => {
+    const { container } = render(<ChatUI onBack={vi.fn()} />);
+    const sidebar = container.querySelector('aside');
+    expect(sidebar).toBeInTheDocument();
+    expect(screen.getByText('New conversation')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /settings/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /profile access/i })).toBeInTheDocument();
+  });
+
   it('populates input when an action pill is clicked', () => {
     render(<ChatUI onBack={vi.fn()} />);
-    const rubricPill = screen.getByRole('button', { name: /formative rubric/i });
+    const rubricPill = screen.getByRole('button', { name: /^formative rubric$/i });
     fireEvent.click(rubricPill);
     const input = screen.getByRole('textbox', { name: /darasa ai prompt input/i }) as HTMLInputElement;
     expect(input.value).toMatch(/4-tier formative assessment rubric/i);

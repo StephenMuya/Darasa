@@ -27,6 +27,19 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Hide scrollbar for dashboard workspace and any element with .no-scrollbar */
+.no-scrollbar::-webkit-scrollbar,
+#chat-ui-workspace *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar,
+#chat-ui-workspace * {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
 .glass-panel-elevated {
   background: rgba(18, 28, 48, 0.85);
   backdrop-filter: blur(20px);

@@ -32,15 +32,10 @@ export default function ChatHeader({ onBack }: ChatHeaderProps) {
       >
         <DarasaLogoMark size="w-8 h-8 sm:w-9 sm:h-9" />
         <div className="flex flex-col text-left">
-          <div className="flex items-center gap-2">
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 font-['Outfit'] leading-none">
-              Darasa
-            </span>
-            <span className="text-[10px] font-mono text-emerald-800 uppercase tracking-widest hidden sm:inline bg-white/60 px-2 py-0.5 rounded-full border border-white/80">
-              CBC Workspace
-            </span>
-          </div>
-          <span className="text-[10px] font-semibold text-emerald-900 tracking-wider hidden sm:block mt-0.5">
+          <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 font-['Outfit'] leading-none">
+            Darasa
+          </span>
+          <span className="text-[10px] font-semibold text-emerald-900 tracking-wider hidden sm:block mt-1">
             Kenya CBC Educational Intelligence
           </span>
         </div>

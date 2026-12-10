@@ -1,4 +1,4 @@
-import { Search, Plus } from 'lucide-react';
+import { Search, Plus, Settings, User } from 'lucide-react';
 import DarasaLogoMark from './DarasaLogoMark';
 import { SIDEBAR_NAV, RECENT_LESSONS } from './chatTypes';
 
@@ -83,7 +83,7 @@ export default function ChatSidebar({
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block px-1 mb-1.5">
             Recent Lessons
           </span>
-          <div className="flex-1 space-y-1 text-xs text-slate-600 overflow-y-auto pr-1">
+          <div className="flex-1 space-y-1 text-xs text-slate-600 overflow-y-auto pr-1 no-scrollbar">
             {RECENT_LESSONS.map((item) => (
               <button
                 key={item}
@@ -99,15 +99,24 @@ export default function ChatSidebar({
         </div>
       </div>
 
-      {/* Status bar */}
-      <div className="pt-3 mt-auto border-t border-white/40 flex items-center justify-between px-1">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-          <span className="text-xs text-slate-700 font-medium">Darasa Online</span>
-        </div>
-        <span className="text-[10px] font-bold text-emerald-800 bg-white/40 px-2 py-0.5 rounded-md border border-white/60">
-          Instant Guest Access
-        </span>
+      {/* Bottom Bar: Settings & Profile Access (non-functional buttons) */}
+      <div className="pt-3 mt-auto border-t border-white/40 flex items-center gap-2 px-1">
+        <button
+          type="button"
+          aria-label="Settings"
+          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/35 hover:bg-white/60 backdrop-blur-sm border border-white/60 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+        >
+          <Settings className="w-4 h-4 text-slate-600" />
+          <span>Settings</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Profile Access"
+          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/35 hover:bg-white/60 backdrop-blur-sm border border-white/60 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+        >
+          <User className="w-4 h-4 text-slate-600" />
+          <span>Profile</span>
+        </button>
       </div>
     </aside>
   );
