@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 /**
  * Auth.tsx
@@ -105,18 +105,18 @@ export default function Auth({
       {/* Top Header Navigation Bar */}
       <AuthHeader onBack={onBack} />
 
-      {/* Unified Single Master Container (Both Left Form & Right 3D Visual) */}
-      <main className="relative z-10 flex-1 w-full max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 lg:py-10 flex items-center justify-center">
+      {/* Unified Single Master Container (Equal 50/50 Split for Left Form & Right Visual) */}
+      <main className="relative z-10 flex-1 w-full max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 lg:py-10 flex items-center justify-center">
         <div
           id="unified-auth-card"
-          className="w-full rounded-3xl sm:rounded-[2rem] border border-white/80 shadow-[0_24px_60px_-15px_rgba(20,50,30,0.14)] backdrop-blur-2xl bg-white/75 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+          className="w-full rounded-3xl sm:rounded-[2rem] border border-white/80 shadow-[0_24px_60px_-15px_rgba(20,50,30,0.14)] backdrop-blur-2xl bg-white/75 overflow-hidden grid grid-cols-1 lg:grid-cols-2"
           style={{
             boxShadow:
               '0 24px 64px -16px rgba(20, 50, 30, 0.14), inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95)',
           }}
         >
-          {/* Left Column: Compact Sign In / Sign Up Form UI (lg:col-span-5) */}
-          <div className="lg:col-span-5 p-6 sm:p-7 lg:p-8 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#1F7A4D]/15 bg-white/50 backdrop-blur-md">
+          {/* Left Column: Sign In / Sign Up Form UI (50% Equal Split) */}
+          <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#1F7A4D]/15 bg-white/50 backdrop-blur-md">
             <AuthFormPanel
               mode={mode}
               setMode={(m) => {
@@ -144,8 +144,8 @@ export default function Auth({
             />
           </div>
 
-          {/* Right Column: 3D Futuristic Luminous Visual (lg:col-span-7) */}
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-950/95 via-slate-950 to-[#0A2617] text-white">
+          {/* Right Column: Seamless Bright Green Visual (50% Equal Split) */}
+          <div className="p-6 sm:p-8 lg:p-10 flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-600 via-[#1F7A4D] to-[#144D2E] text-white">
             <AuthFuturisticVisual
               initialPrompt={initialPrompt}
               onEnterChat={onEnterChat}
