@@ -33,6 +33,9 @@ STRICT RULES:
 5. If the context does not cover the query, clearly say so and suggest the teacher
    consult the official KICD Curriculum Design document for that grade/area.
 6. Use simple English suitable for Kenyan primary school teachers.
+7. Clean typography: Do NOT use markdown header hashes ('#', '##', '###', '####')
+   or triple asterisks ('***'). To set apart headings, section titles, or important
+   words, use clean bolding (**Topic Title**) and simple bullet points (-).
 """
 
 _NO_CONTEXT_RESPONSE = (
@@ -131,8 +134,9 @@ class RagChatService:
     async def _call_gemini(self, prompt: str) -> str:
         """
         Calls Google Gemini for a grounded chat completion.
-        Falls back to returning the raw RAG context summary if no key is available
-        or if the API call fails.
+        Uses a resilient candidate model cascade (e.g. gemini-3.5-flash, gemini-3-flash-preview,
+        gemini-flash-lite-latest, gemini-3.5-flash-lite) to avoid outages or deprecations.
+        Falls back to structured offline context only if all API candidates fail or no key is configured.
         """
         if not settings.has_valid_gemini_key:
             logger.info("[RAG] No Gemini key — returning offline grounded context.")
@@ -142,42 +146,101 @@ class RagChatService:
             from google import genai
 
             client = genai.Client(api_key=settings.GOOGLE_GEMINI_API_KEY)
-            model_name = settings.GOOGLE_GEMINI_MODEL or "gemini-1.5-pro"
-
             full_contents = f"{_SYSTEM_PROMPT}\n\n{prompt}"
 
-            def _call() -> str:
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=full_contents,
-                )
-                return response.text or ""
+            # Resilient candidate model cascade
+            candidates = [
+                settings.GOOGLE_GEMINI_MODEL or "gemini-3.5-flash",
+                "gemini-3.5-flash",
+                "gemini-3-flash-preview",
+                "gemini-flash-lite-latest",
+                "gemini-3.5-flash-lite",
+            ]
+            # Deduplicate while preserving priority order
+            seen = set()
+            models_to_try = [m for m in candidates if not (m in seen or seen.add(m))]
+
+            def _call() -> Optional[str]:
+                for candidate_model in models_to_try:
+                    try:
+                        response = client.models.generate_content(
+                            model=candidate_model,
+                            contents=full_contents,
+                        )
+                        if response.text:
+                            logger.info("[RAG] Gemini responded successfully using model '%s'.", candidate_model)
+                            return response.text.strip()
+                    except Exception as model_err:
+                        logger.warning("[RAG] Model '%s' failed: %s — trying next candidate...", candidate_model, model_err)
+                return None
 
             text = await asyncio.to_thread(_call)
-            logger.info("[RAG] Gemini responded successfully.")
-            return text.strip()
+            if text:
+                return self._clean_formatting(text)
+
+            logger.error("[RAG] All Gemini candidate models failed — falling back to context summary.")
+            return self._offline_fallback(prompt)
 
         except Exception as exc:
-            logger.error("[RAG] Gemini call failed: %s — falling back to context summary.", exc)
+            logger.error("[RAG] Gemini initialization failed: %s — falling back to context summary.", exc)
             return self._offline_fallback(prompt)
+
+    @staticmethod
+    def _clean_formatting(text: str) -> str:
+        """
+        Replaces any markdown header hashes (##, ###, etc.) and triple asterisks (***)
+        with clean bolding (**...**) to highlight titles and important terms cleanly.
+        """
+        import re
+
+        # Convert lines starting with ##, ###, #### to bold lines
+        def _header_sub(match: re.Match) -> str:
+            content = match.group(1).strip()
+            content = content.strip('*').strip()
+            return f"**{content}**"
+
+        cleaned = re.sub(r'(?m)^#{1,6}\s*(.+)$', _header_sub, text)
+
+        # Convert triple asterisks ***word*** to bold **word**
+        cleaned = re.sub(r'\*{3}([^*]+)\*{3}', r'**\1**', cleaned)
+
+        # Remove decorative standalone separator lines like "***" or "---"
+        cleaned = re.sub(r'(?m)^\s*(\*{3,}|-{3,})\s*$', '', cleaned)
+
+        # Clean any accidental 4+ asterisks to standard double asterisks
+        cleaned = re.sub(r'\*{4,}', '**', cleaned)
+
+        return cleaned.strip()
 
     def _offline_fallback(self, prompt: str) -> str:
         """
-        Returns a structured offline answer using the raw KICD context text
-        embedded in the prompt, so the response is still grounded even without LLM.
+        Returns a structured offline answer using the retrieved KICD context text,
+        stripping internal plumbing (S3 pointers, raw scores) so the teacher receives
+        a clean, classroom-actionable curriculum briefing.
         """
-        # Extract everything before the TEACHER'S QUESTION separator
+        # Extract context block before the question separator
         separator = "---\n\nTEACHER'S QUESTION:"
-        if separator in prompt:
-            context_block = prompt.split(separator)[0].strip()
-        else:
-            context_block = prompt
+        context_block = prompt.split(separator)[0].strip() if separator in prompt else prompt
+
+        # Clean internal metadata lines (S3 pointers, relevance scores, boilerplate headers)
+        cleaned_lines = []
+        for line in context_block.splitlines():
+            if "S3 Blueprint Pointer:" in line or "Relevance Score:" in line:
+                continue
+            if "### OFFICIAL KICD COMPETENCY-BASED CURRICULUM CONTEXT" in line:
+                continue
+            if "Use the following authoritative KICD curriculum design sources" in line:
+                continue
+            cleaned_lines.append(line)
+
+        cleaned_text = "\n".join(cleaned_lines).strip()
+        formatted_content = self._clean_formatting(cleaned_text)
 
         return (
-            "**[Offline Mode — KICD Context Retrieved]**\n\n"
-            "The following authoritative KICD curriculum content was found for your query:\n\n"
-            f"{context_block}\n\n"
-            "_(Connect a Gemini API key for a fully synthesized response.)_"
+            "**[KICD Curriculum Reference — Offline Mode]**\n\n"
+            "Below is the verified KICD curriculum framework retrieved for your inquiry:\n\n"
+            f"{formatted_content}\n\n"
+            "*Note: Grounded directly in official KICD curriculum blueprints.*"
         )
 
     def _derive_follow_ups(self, rag_resp: RAGContextResponse) -> List[str]:
