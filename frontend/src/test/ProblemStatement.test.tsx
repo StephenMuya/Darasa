@@ -105,3 +105,44 @@ describe('ProblemStatement – problem cards on the right', () => {
     expect(screen.getByText('Digital Divide')).toBeInTheDocument();
   });
 });
+
+describe('ProblemStatement – Dribbble pinned cinematic storytelling & 4 horizontal dashes', () => {
+  it('renders 4 clickable horizontal dashes in the bottom-right corner', () => {
+    const { container } = render(<ProblemStatement />);
+    const dashes = container.querySelectorAll('#problem-statement-dashes button');
+    expect(dashes.length).toBe(4);
+  });
+
+  it('initially displays the first bottleneck as the prominent title', () => {
+    const { container } = render(<ProblemStatement />);
+    const headingBox = container.querySelector('#problem-statement-heading-box');
+    expect(headingBox?.textContent).toContain('Paperwork Overload');
+    expect(headingBox?.textContent).toContain('Headteachers and school administrators spend over 40%');
+  });
+
+  it('clicking the second dash switches the active title and description to Resource & Craft Costs', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const { container } = render(<ProblemStatement />);
+    const dashes = container.querySelectorAll('#problem-statement-dashes button');
+
+    fireEvent.click(dashes[1]);
+
+    const headingBox = container.querySelector('#problem-statement-heading-box');
+    expect(headingBox?.textContent).toContain('Resource & Craft Costs');
+    expect(headingBox?.textContent).toContain('Kenyan parents face weekly financial friction');
+  });
+
+  it('clicking the third and fourth dashes updates the title accordingly', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const { container } = render(<ProblemStatement />);
+    const dashes = container.querySelectorAll('#problem-statement-dashes button');
+
+    fireEvent.click(dashes[2]);
+    let headingBox = container.querySelector('#problem-statement-heading-box');
+    expect(headingBox?.textContent).toContain('Continuous Assessment');
+
+    fireEvent.click(dashes[3]);
+    headingBox = container.querySelector('#problem-statement-heading-box');
+    expect(headingBox?.textContent).toContain('Digital Divide');
+  });
+});
