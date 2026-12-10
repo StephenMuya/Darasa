@@ -4,22 +4,28 @@ import { GraduationCap, BookOpen, HeartHandshake } from 'lucide-react';
 export interface PersonaCard {
   id: string;
   tag: string;
+  categoryTitle: string;
   title: string;
   description: string;
   icon: React.ReactNode;
   highlights: string[];
   actionLabel: string;
   samplePrompt: string;
+  badgeLabel: string;
+  imageSrc: string;
 }
 
 export const PERSONA_CARDS: PersonaCard[] = [
   {
     id: 'teachers',
     tag: 'For Teachers',
+    categoryTitle: 'TEACHERS & SCHEMES',
     title: 'Automate Rubrics & Schemes',
     description:
       'Generate QA-compliant lesson plans and 4-tier formative rubrics in seconds, strictly tailored to your exact KICD strand and sub-strand.',
-    icon: <GraduationCap className="w-5 h-5 text-[#1F7A4D]" />,
+    icon: <GraduationCap className="w-5 h-5 text-emerald-400" />,
+    badgeLabel: '✦ KICD Strand Aligned',
+    imageSrc: '/images/teacher-student-tablet.png',
     highlights: [
       'Official 4-tier assessment rubrics',
       'QA-proof lesson plan formats',
@@ -31,10 +37,13 @@ export const PERSONA_CARDS: PersonaCard[] = [
   {
     id: 'students',
     tag: 'For Learners',
+    categoryTitle: 'LEARNERS & STEM',
     title: 'Socratic Inquiry Tutor',
     description:
       'An intelligent companion that guides you through STEM experiments, inquiry tasks, and practical portfolios without spoon-feeding answers.',
-    icon: <BookOpen className="w-5 h-5 text-[#1F7A4D]" />,
+    icon: <BookOpen className="w-5 h-5 text-emerald-400" />,
+    badgeLabel: '★ Socratic STEM Guidance',
+    imageSrc: '/images/students-desk.png',
     highlights: [
       'Inquiry-based guiding questions',
       'Step-by-step experiment instructions',
@@ -46,10 +55,13 @@ export const PERSONA_CARDS: PersonaCard[] = [
   {
     id: 'parents',
     tag: 'For Parents',
+    categoryTitle: 'PARENTS & CRAFTS',
     title: 'Demystify Homework & Crafts',
     description:
       'Figure out weekend practical projects using common household items, understand assessment rubrics, and guide your child with ease.',
-    icon: <HeartHandshake className="w-5 h-5 text-[#EE9B2E]" />,
+    icon: <HeartHandshake className="w-5 h-5 text-amber-400" />,
+    badgeLabel: '🌿 Low-Cost Household Items',
+    imageSrc: '/images/parent-learner-backpack.png',
     highlights: [
       'Zero-cost household item substitutes',
       'Plain-English rubric explanations',
