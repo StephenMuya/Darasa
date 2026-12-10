@@ -65,9 +65,9 @@ describe('HeroTextPanel – CTAs', () => {
     expect(screen.getByText(/covering cbc curriculum/i)).toBeInTheDocument();
   });
 
-  it('primary button has glassmorphism styling', () => {
+  it('primary button has dark styling', () => {
     render(<HeroTextPanel />);
     const btn = screen.getByRole('button', { name: /start chatting/i });
-    expect(btn.className).toContain('glass-btn-accent');
+    expect(btn.className).toContain('bg-[#10251B]');
   });
 });
